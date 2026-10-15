@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/reading-list"
+  method: POST
+  headers:
+    Accept: application/json
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "Book added to shelf successfully.",
+        "data": {
+          "id": 3,
+          "bookId": 3,
+          "progress": 0,
+          "addedAt": "2026-08-31T12:30:00.000Z"
+        }
+      }
+order: 1000

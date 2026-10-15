@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/books?search=Clean"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    search: Clean
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "count": 1,
+        "data": [
+          {
+            "id": 1,
+            "title": "Clean Code",
+            "author": "Sumit Saha",
+            "genre": "Tech",
+            "rating": 4.8,
+            "publishedYear": 2024,
+            "description": "A handbook of agile software craftsmanship for building clean, maintainable, and elegant code.",
+            "coverImage": "assets/images/clean-code.svg",
+            "price": "$34.99"
+          }
+        ]
+      }
+order: 1000

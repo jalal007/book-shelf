@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  ### 🆕 Sort Books by Newest (Published Year DESC)
+
+  সর্বশেষ প্রকাশিত বইগুলো ক্রমানুসারে দেখতে `sort=newest` ব্যবহার করুন।
+
+  ---
+
+  #### 💻 Example Code:
+
+  ##### 1. cURL
+  ```bash
+  curl -X GET "http://localhost:4020/api/books?sort=newest"
+  ```
+
+  ##### 2. JavaScript (Fetch API)
+  ```javascript
+  const res = await fetch('http://localhost:4020/api/books?sort=newest');
+  const data = await res.json();
+  console.log(data);
+  ```
+url: "{{baseUrl}}/api/books?sort=newest"
+method: GET
+queryParams:
+  - key: sort
+    value: newest
+    description: Sort by publication year descending
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('Sorted descending by publishedYear', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data[0].publishedYear).to.be.at.least(jsonData.data[1].publishedYear);
+      });
+    language: text/javascript
+examples: ./.resources/Sort by Newest.resources/examples
+order: 6000

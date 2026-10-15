@@ -1,0 +1,88 @@
+$kind: http-request
+description: |-
+  ### ➕ Add Book to Shelf
+
+  ব্যবহারকারীর পড়ার তালিকায় নতুন একটি বই যুক্ত করার রুট।
+
+  ---
+
+  ### 🆔 কোন আইডি ব্যবহার করবেন? (Specific ID Instruction):
+  > ⚠️ **এখানে আপনাকে অবশ্যই বইয়ের আইডি (`bookId`) পাঠাতে হবে!**
+  > কারণ আপনি ক্যাটালগ (`/api/books`) থেকে একটি বই নির্বাচন করে আপনার পড়ার তালিকায় যোগ করছেন। এই পর্যায়ে এখনও কোনো রিডিং লিস্ট আইডি তৈরি হয়নি। তাই রিকোয়েস্ট বডিতে ফিল্ডের নাম হবে `bookId` এবং মান হবে ক্যাটালগ থেকে পাওয়া বইয়ের `id` (যেমন: Clean Code এর জন্য `1`, Dune এর জন্য `4`)।
+
+  ---
+
+  #### 📌 Request Body Specification:
+  | Field | Type | Required | Allowed Values | Description |
+  |---|---|---|---|---|
+  | `bookId` | Integer | **Yes** | Existing book ID | যে বইটি রিডিং লিস্টে যোগ করা হচ্ছে (বইয়ের ক্যাটালগ আইডি) |
+  | `progress` | Integer | No (Default: `0`) | `0`, `25`, `50`, `75`, `100` | পড়ার প্রাথমিক অগ্রগতি শতকরা হারে |
+
+  > ⚠️ **Business Rule / Constraint**:
+  > - একই বই একাধিকবার যুক্ত করা যাবে না (করলে `409 Conflict` আসবে)।
+  > - `progress` এর মান কেবল `0, 25, 50, 75, 100` এর যেকোনো একটি হতে হবে।
+
+  ---
+
+  #### 💻 Example Code:
+
+  ##### 1. cURL
+  ```bash
+  curl -X POST http://localhost:4020/api/reading-list \
+    -H "Content-Type: application/json" \
+    -d '{"bookId": 3, "progress": 0}'
+  ```
+
+  ##### 2. JavaScript (Fetch API)
+  ```javascript
+  async function addBookToReadingList(bookId, progress = 0) {
+    const res = await fetch('http://localhost:4020/api/reading-list', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bookId, progress })
+    });
+    const data = await res.json();
+    console.log(data);
+  }
+  addBookToReadingList(3, 0);
+  ```
+
+  ---
+
+  #### 📤 Expected Success Response (`201 Created`):
+  ```json
+  {
+    "success": true,
+    "message": "Book added to shelf successfully.",
+    "data": {
+      "id": 3,
+      "bookId": 3,
+      "progress": 0,
+      "addedAt": "2026-08-31T12:30:00.000Z"
+    }
+  }
+  ```
+url: "{{baseUrl}}/api/reading-list"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "bookId": 3,
+      "progress": 0
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201 or 409', function () {
+          pm.expect(pm.response.code).to.be.oneOf([201, 409]);
+      });
+      pm.test('Response contains success boolean', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('success');
+      });
+    language: text/javascript
+examples: ./.resources/Add Book to Shelf.resources/examples
+order: 3000

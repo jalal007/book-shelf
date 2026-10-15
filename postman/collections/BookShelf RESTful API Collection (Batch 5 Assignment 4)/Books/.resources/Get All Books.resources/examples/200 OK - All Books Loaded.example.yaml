@@ -1,0 +1,87 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/books"
+  method: GET
+  headers:
+    Accept: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "count": 50,
+        "data": [
+          {
+            "id": 1,
+            "title": "Clean Code",
+            "author": "Sumit Saha",
+            "genre": "Tech",
+            "rating": 4.8,
+            "publishedYear": 2024,
+            "description": "A handbook of agile software craftsmanship for building clean, maintainable, and elegant code.",
+            "coverImage": "assets/images/clean-code.svg",
+            "price": "$34.99"
+          },
+          {
+            "id": 2,
+            "title": "Atomic Habits",
+            "author": "Saad Hasan",
+            "genre": "Productivity",
+            "rating": 4.9,
+            "publishedYear": 2023,
+            "description": "An easy and proven way to build good habits and break bad ones through tiny, compound changes.",
+            "coverImage": "assets/images/atomic-habits.svg",
+            "price": "$27.00"
+          },
+          {
+            "id": 3,
+            "title": "The Pragmatic Programmer",
+            "author": "Akash Ahmed",
+            "genre": "Tech",
+            "rating": 4.7,
+            "publishedYear": 2022,
+            "description": "Your journey to mastery: core pragmatic philosophy and software coding craftsmanship.",
+            "coverImage": "assets/images/pragmatic-programmer.svg",
+            "price": "$39.50"
+          },
+          {
+            "id": 4,
+            "title": "Dune",
+            "author": "Rafe Uddaraj",
+            "genre": "Sci-Fi",
+            "rating": 4.6,
+            "publishedYear": 2021,
+            "description": "Set on the desert planet Arrakis, Dune is the epic story of Paul Atreides, destiny, and planetary ecology.",
+            "coverImage": "assets/images/dune.svg",
+            "price": "$21.99"
+          },
+          {
+            "id": 5,
+            "title": "Deep Work",
+            "author": "Md Salahuddin",
+            "genre": "Productivity",
+            "rating": 4.5,
+            "publishedYear": 2020,
+            "description": "Rules for focused success in a distracted world. Master difficult cognitive challenges quickly.",
+            "coverImage": "assets/images/deep-work.svg",
+            "price": "$24.50"
+          },
+          {
+            "id": 6,
+            "title": "Sapiens: A Brief History",
+            "author": "Sarowar Hossain",
+            "genre": "History",
+            "rating": 4.8,
+            "publishedYear": 2019,
+            "description": "Explores how biology and history have defined humankind and shaped our modern society.",
+            "coverImage": "assets/images/sapiens.svg",
+            "price": "$29.00"
+          }
+        ]
+      }
+order: 1000

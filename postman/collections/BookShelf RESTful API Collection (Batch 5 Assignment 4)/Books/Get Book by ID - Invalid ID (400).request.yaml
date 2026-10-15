@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  ### ⚠️ Get Book by ID - Invalid ID Format (400 Bad Request)
+
+  আইডি হিসেবে পূর্ণসংখ্যা (integer) এর পরিবর্তে স্ট্রিং (যেমন `abc`) প্রদান করলে API ইনপুট ভ্যালিডেশন করে `400 Bad Request` প্রদান করবে।
+
+  ---
+
+  #### 💻 Example Code:
+  ```bash
+  curl -X GET http://localhost:4020/api/books/abc
+  ```
+
+  ---
+
+  #### 📤 Expected Error Response (`400 Bad Request`):
+  ```json
+  {
+    "success": false,
+    "message": "Invalid book ID format."
+  }
+  ```
+url: "{{baseUrl}}/api/books/abc"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 400', function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test('Returns invalid format validation error', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.success).to.eql(false);
+          pm.expect(jsonData.message).to.include('Invalid book ID');
+      });
+    language: text/javascript
+examples: ./.resources/Get Book by ID - Invalid ID (400).resources/examples
+order: 9000

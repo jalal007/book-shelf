@@ -1,0 +1,57 @@
+$kind: http-example
+name: 200 OK - Books with Rating >= 4.8
+request:
+  url: "{{baseUrl}}/api/books?minRating=4.8"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    minRating: "4.8"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "count": 3,
+        "data": [
+          {
+            "id": 1,
+            "title": "Clean Code",
+            "author": "Sumit Saha",
+            "genre": "Tech",
+            "rating": 4.8,
+            "publishedYear": 2024,
+            "description": "A handbook of agile software craftsmanship for building clean, maintainable, and elegant code.",
+            "coverImage": "assets/images/clean-code.svg",
+            "price": "$34.99"
+          },
+          {
+            "id": 2,
+            "title": "Atomic Habits",
+            "author": "Saad Hasan",
+            "genre": "Productivity",
+            "rating": 4.9,
+            "publishedYear": 2023,
+            "description": "An easy and proven way to build good habits and break bad ones through tiny, compound changes.",
+            "coverImage": "assets/images/atomic-habits.svg",
+            "price": "$27.00"
+          },
+          {
+            "id": 6,
+            "title": "Sapiens: A Brief History",
+            "author": "Sarowar Hossain",
+            "genre": "History",
+            "rating": 4.8,
+            "publishedYear": 2019,
+            "description": "Explores how biology and history have defined humankind and shaped our modern society.",
+            "coverImage": "assets/images/sapiens.svg",
+            "price": "$29.00"
+          }
+        ]
+      }
+order: 1000

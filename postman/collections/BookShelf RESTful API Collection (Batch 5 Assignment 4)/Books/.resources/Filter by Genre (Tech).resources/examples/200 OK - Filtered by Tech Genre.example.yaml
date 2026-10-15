@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/books?genre=Tech"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    genre: Tech
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "count": 2,
+        "data": [
+          {
+            "id": 1,
+            "title": "Clean Code",
+            "author": "Sumit Saha",
+            "genre": "Tech",
+            "rating": 4.8,
+            "publishedYear": 2024,
+            "description": "A handbook of agile software craftsmanship for building clean, maintainable, and elegant code.",
+            "coverImage": "assets/images/clean-code.svg",
+            "price": "$34.99"
+          },
+          {
+            "id": 3,
+            "title": "The Pragmatic Programmer",
+            "author": "Akash Ahmed",
+            "genre": "Tech",
+            "rating": 4.7,
+            "publishedYear": 2022,
+            "description": "Your journey to mastery: core pragmatic philosophy and software coding craftsmanship.",
+            "coverImage": "assets/images/pragmatic-programmer.svg",
+            "price": "$39.50"
+          }
+        ]
+      }
+order: 1000

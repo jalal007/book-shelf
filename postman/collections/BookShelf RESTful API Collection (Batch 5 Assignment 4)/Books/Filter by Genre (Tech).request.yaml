@@ -1,0 +1,87 @@
+$kind: http-request
+description: |-
+  ### 🏷️ Filter Books by Genre
+
+  নির্দিষ্ট ক্যাটাগরি বা জনরার বই খুঁজে বের করতে `genre` কুয়েরি প্যারামিটার ব্যবহার করা হয়। (যেমন: `Tech`, `Productivity`, `Sci-Fi`, `History`)।
+
+  ---
+
+  #### 📌 Query Parameters:
+  | Parameter | Type | Required | Description | Example |
+  |---|---|---|---|---|
+  | `genre` | String | Yes | ক্যাটাগরি নাম (Case-Insensitive) | `Tech`, `Productivity`, `Sci-Fi`, `History` |
+
+  ---
+
+  #### 💻 Example Code:
+
+  ##### 1. cURL
+  ```bash
+  curl -X GET "http://localhost:4020/api/books?genre=Tech"
+  ```
+
+  ##### 2. JavaScript (Fetch API)
+  ```javascript
+  async function filterByGenre(genre) {
+    const res = await fetch(`http://localhost:4020/api/books?genre=${encodeURIComponent(genre)}`);
+    const data = await res.json();
+    console.log(data);
+  }
+  filterByGenre('Tech');
+  ```
+
+  ---
+
+  #### 📤 Expected Response (`200 OK`):
+  ```json
+  {
+    "success": true,
+    "count": 2,
+    "data": [
+      {
+        "id": 1,
+        "title": "Clean Code",
+        "author": "Sumit Saha",
+        "genre": "Tech",
+        "rating": 4.8,
+        "publishedYear": 2024,
+        "description": "A handbook of agile software craftsmanship for building clean, maintainable, and elegant code.",
+        "coverImage": "assets/images/clean-code.svg",
+        "price": "$34.99"
+      },
+      {
+        "id": 3,
+        "title": "The Pragmatic Programmer",
+        "author": "Akash Ahmed",
+        "genre": "Tech",
+        "rating": 4.7,
+        "publishedYear": 2022,
+        "description": "Your journey to mastery: core pragmatic philosophy and software coding craftsmanship.",
+        "coverImage": "assets/images/pragmatic-programmer.svg",
+        "price": "$39.50"
+      }
+    ]
+  }
+  ```
+url: "{{baseUrl}}/api/books?genre=Tech"
+method: GET
+queryParams:
+  - key: genre
+    value: Tech
+    description: Category / Genre name (e.g. Tech, Productivity, Sci-Fi, History)
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('All returned books belong to Tech genre', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+          jsonData.data.forEach(function (book) {
+              pm.expect(book.genre.toLowerCase()).to.eql('tech');
+          });
+      });
+    language: text/javascript
+examples: ./.resources/Filter by Genre (Tech).resources/examples
+order: 3000

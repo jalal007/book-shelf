@@ -1,0 +1,64 @@
+$kind: http-request
+description: |-
+  ### 🏷️ Get All Distinct Genres
+
+  ডাটাবেসে উপস্থিত সমস্ত বই থেকে ইউনিক জনরাগুলোর তালিকা অ্যালফাবেটিকাল ক্রমে রিটার্ন করে।
+
+  ---
+
+  #### 📌 Endpoint Information:
+  - **HTTP Method**: `GET`
+  - **Endpoint**: `/api/genres`
+  - **Authentication**: None
+
+  ---
+
+  #### 💻 Example Code:
+
+  ##### 1. cURL
+  ```bash
+  curl -X GET http://localhost:4020/api/genres
+  ```
+
+  ##### 2. JavaScript (Fetch API)
+  ```javascript
+  async function getGenres() {
+    const res = await fetch('http://localhost:4020/api/genres');
+    const data = await res.json();
+    console.log('Available genres:', data.data);
+  }
+  getGenres();
+  ```
+
+  ---
+
+  #### 📤 Expected Response (`200 OK`):
+  ```json
+  {
+    "success": true,
+    "count": 4,
+    "data": [
+      "History",
+      "Productivity",
+      "Sci-Fi",
+      "Tech"
+    ]
+  }
+  ```
+url: "{{baseUrl}}/api/genres"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('Returns distinct genre array', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.data).to.be.an('array');
+          pm.expect(jsonData.data).to.include('Tech');
+          pm.expect(jsonData.count).to.eql(jsonData.data.length);
+      });
+    language: text/javascript
+examples: ./.resources/Get All Genres.resources/examples
+order: 1000

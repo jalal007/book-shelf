@@ -1,0 +1,65 @@
+$kind: http-request
+description: |-
+  ### 🗑️ Remove Book from Shelf
+
+  ব্যবহারকারীর পড়ার তালিকা থেকে কোনো নির্দিষ্ট বই মুছে ফেলার এন্ডপয়েন্ট।
+
+  ---
+
+  ### 🆔 কোন আইডি ব্যবহার করবেন? (Specific ID Instruction):
+  > 💡 **স্পেসিফিক নির্দেশনা (Specific Recommendation)**:
+  > - **সুপারিশকৃত (Recommended)**: ইউআরএলে রিডিং লিস্টের নিজস্ব **Reading List ID (`id`)** ব্যবহার করুন (যেমন: `/api/reading-list/1` - যা `GET /api/reading-list` রেসপন্সের প্রধান `id` ফিল্ডে পাওয়া যায়)।
+  > - **বিকল্প সুবিধা (Flexible Support)**: কোনো কারণে আপনার কাছে শুধুমাত্র বইয়ের আইডি থাকলে আপনি সরাসরি **Book ID (`bookId`)** ও ইউআরএলে পাস করতে পারেন (যেমন: `DELETE /api/reading-list/3`)। ব্যাকএন্ড উভয় আইডি দিয়ে সার্চ করে সঠিক বইটি রিডিং লিস্ট থেকে ডিলিট করে দেবে।
+
+  ---
+
+  #### 📌 Path Parameters:
+  | Parameter | Type | Required | Description |
+  |---|---|---|---|
+  | `:id` | Integer | **Yes** | রিডিং লিস্টের আইডি (Recommended: `reading_list.id`, অথবা `book_id`) |
+
+  ---
+
+  #### 💻 Example Code:
+
+  ##### 1. cURL
+  ```bash
+  curl -X DELETE http://localhost:4020/api/reading-list/3
+  ```
+
+  ##### 2. JavaScript (Fetch API)
+  ```javascript
+  async function removeFromReadingList(id) {
+    const res = await fetch(`http://localhost:4020/api/reading-list/${id}`, {
+      method: 'DELETE'
+    });
+    const data = await res.json();
+    console.log(data);
+  }
+  removeFromReadingList(3);
+  ```
+
+  ---
+
+  #### 📤 Expected Response (`200 OK`):
+  ```json
+  {
+    "success": true,
+    "message": "Book removed from shelf successfully."
+  }
+  ```
+url: "{{baseUrl}}/api/reading-list/3"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200 or 404', function () {
+          pm.expect(pm.response.code).to.be.oneOf([200, 404]);
+      });
+      pm.test('Response contains message', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('message');
+      });
+    language: text/javascript
+examples: ./.resources/Remove from Shelf.resources/examples
+order: 7000

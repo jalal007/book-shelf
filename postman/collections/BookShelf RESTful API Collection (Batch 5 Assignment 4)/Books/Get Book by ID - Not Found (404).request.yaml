@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  ### ❌ Get Book by ID - Not Found (404 Error Test)
+
+  অস্তিত্বহীন কোনো বইয়ের আইডি দিয়ে রিকোয়েস্ট পাঠালে API সঠিকভাবে `404 Not Found` স্ট্যাটাস কোড এবং উপযুক্ত এরর মেসেজ প্রদান করে কিনা তা টেস্ট করার জন্য এই রুটটি রাখা হয়েছে।
+
+  ---
+
+  #### 💻 Example Code:
+  ```bash
+  curl -X GET http://localhost:4020/api/books/999
+  ```
+
+  ---
+
+  #### 📤 Expected Error Response (`404 Not Found`):
+  ```json
+  {
+    "success": false,
+    "message": "Book with id 999 not found."
+  }
+  ```
+url: "{{baseUrl}}/api/books/999"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 404', function () {
+          pm.response.to.have.status(404);
+      });
+      pm.test('Returns not found error message', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.success).to.eql(false);
+          pm.expect(jsonData.message).to.include('not found');
+      });
+    language: text/javascript
+examples: ./.resources/Get Book by ID - Not Found (404).resources/examples
+order: 8000

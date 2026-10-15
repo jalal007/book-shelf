@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/books?sort=rating"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    sort: rating
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "count": 50,
+        "data": [
+          {
+            "id": 2,
+            "title": "Atomic Habits",
+            "author": "Saad Hasan",
+            "genre": "Productivity",
+            "rating": 4.9,
+            "publishedYear": 2023,
+            "description": "An easy and proven way to build good habits and break bad ones through tiny, compound changes.",
+            "coverImage": "assets/images/atomic-habits.svg",
+            "price": "$27.00"
+          },
+          {
+            "id": 1,
+            "title": "Clean Code",
+            "author": "Sumit Saha",
+            "genre": "Tech",
+            "rating": 4.8,
+            "publishedYear": 2024,
+            "description": "A handbook of agile software craftsmanship for building clean, maintainable, and elegant code.",
+            "coverImage": "assets/images/clean-code.svg",
+            "price": "$34.99"
+          }
+        ]
+      }
+order: 1000
