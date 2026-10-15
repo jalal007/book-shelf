@@ -22,7 +22,7 @@ export default function BookCard({ book }) {
       <div className="p-5 flex-1 flex flex-col">
         <div className="flex items-center justify-between gap-2 text-xs text-neutral-400 font-mono-code mb-1.5">
           <span>Year: {book.publishedYear}</span>
-          <span className="text-[#009866] font-bold">${book.price}</span>
+          <span className="text-[#009866] font-bold">{book.price}</span>
         </div>
 
         <h3 className="font-display text-lg text-white group-hover:text-[#0077BC] transition-colors line-clamp-1 leading-snug mb-1">

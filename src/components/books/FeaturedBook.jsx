@@ -1,4 +1,4 @@
-export default function FeaturedBook() {
+export default function FeaturedBook({ book }) {
   return (
     <div className="lg:col-span-5 w-full">
       <div className="relative mx-auto max-w-md lg:max-w-none">
@@ -20,12 +20,12 @@ export default function FeaturedBook() {
           <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
             <div className="w-32 sm:w-36 h-48 sm:h-52 bg-neutral-900 rounded-xl overflow-hidden flex-shrink-0 shadow-lg border border-neutral-800 relative group/cover">
               <img
-                src="assets/images/clean-code.svg"
-                alt="Clean Code Cover"
+                src={book.coverImage}
+                alt={book.title}
                 className="w-full h-full object-contain"
               />
               <span className="absolute top-2 left-2 px-2 py-0.5 bg-black/80 backdrop-blur text-white text-[10px] font-mono-code font-bold rounded">
-                Tech
+                {book.genre}
               </span>
             </div>
 
@@ -33,31 +33,32 @@ export default function FeaturedBook() {
               <div>
                 <div className="flex items-center justify-center sm:justify-start gap-2 mb-1.5">
                   <span className="text-amber-400 text-xs font-bold font-mono-code flex items-center gap-1">
-                    ★ 4.8
+                    ★ {book.rating}
                   </span>
                   <span className="text-neutral-500 text-xs font-mono-code">
-                    • 2024 Edition
+                    • {book.publishedYear} Edition
                   </span>
                 </div>
 
                 <h3 className="font-display text-xl sm:text-2xl text-white tracking-tight uppercase leading-snug mb-1">
-                  Clean Code
+                  {book.title}
                 </h3>
 
                 <p className="text-xs sm:text-sm text-neutral-300 font-medium mb-2">
                   By{" "}
-                  <span className="text-white font-semibold">Sumit Saha</span>
+                  <span className="text-white font-semibold">
+                    {book.author}
+                  </span>
                 </p>
 
                 <p className="text-xs text-neutral-400 line-clamp-3 leading-relaxed mb-4">
-                  A handbook of agile software craftsmanship for building clean,
-                  maintainable, and elegant code.
+                  {book.description}
                 </p>
               </div>
 
               <div className="pt-2 border-t border-neutral-800/80 flex items-center justify-between gap-3">
                 <span className="font-mono-code font-bold text-base text-[#009866]">
-                  $34.99
+                  {book.price}
                 </span>
                 <button
                   id="hero-featured-btn"

@@ -146,7 +146,7 @@ export default function HeroSection({ books = [] }) {
             </div>
           </div>
 
-          <FeaturedBook />
+          {featuredBook && <FeaturedBook book={featuredBook} />}
         </div>
       </div>
     </section>

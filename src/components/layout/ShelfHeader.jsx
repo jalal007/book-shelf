@@ -36,7 +36,7 @@ export default function ShelfHeader({ setRoute }) {
           <nav className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={() => setRoute("home")}
-              className="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-neutral-800 text-white border border-neutral-700 flex items-center gap-1.5 sm:gap-2 hover:bg-neutral-700 transition-colors"
+              className="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-neutral-800 text-white border border-neutral-700 flex items-center gap-1.5 sm:gap-2 hover:bg-neutral-700 transition-colors cursor-pointer"
             >
               <svg
                 className="w-4 h-4 text-[#0077BC]"
@@ -56,7 +56,7 @@ export default function ShelfHeader({ setRoute }) {
 
             <button
               onClick={() => setRoute("shelf")}
-              className="relative px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 transition-all flex items-center gap-1.5 sm:gap-2"
+              className="relative px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer"
             >
               <svg
                 className="w-4 h-4 text-[#009866]"
