@@ -1,70 +1,56 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+
 const BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:4020/api";
+
 const useBooks = () => {
-  const [bookData, setBookData] = useState({
-    title: "",
-    author: "",
-    genre: "",
-    rating: "",
-    publishedYear: "",
-    description: "",
-    coverImage: "",
-    price: "",
-  });
-
-  const [loading, setLoading] = useState({
-    state: false,
-    message: "",
-  });
-
+  const [books, setBooks] = useState([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const fetchBookData = async (search, genre) => {
-    try {
-      setLoading({
-        ...loading,
-        state: true,
-        message: "Fetching Book Data",
-      });
-
-      const response = await fetch(`${BASE_URL}`);
-      if (!response.ok) {
-        const errorMessage = `Fetching Book Data Failed ${response.status}`;
-        throw new Error(errorMessage);
-      }
-
-      const data = await response.json();
-
-      const updatebookData = {
-        ...bookData,
-        title: data?.title,
-        author: data?.author,
-        genre: data?.genre,
-        rating: data?.rating,
-        publishedYear: data?.publishedYear,
-        description: data?.description,
-        coverImage: data?.coverImage,
-        price: data?.price,
-      };
-      setBookData(updatebookData);
-    } catch (err) {
-      setError(err);
-    } finally {
-      setLoading({
-        ...loading,
-        state: false,
-        message: "",
-      });
-    }
-  };
-
   useEffect(() => {
-    fetchBookData(search, genre);
+    const controller = new AbortController();
+
+    const fetchBooks = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const response = await fetch(`${BASE_URL}/books`, {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to fetch books: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (!Array.isArray(result.data)) {
+          throw new Error(
+            "Invalid API response: expected data.data to be an array.",
+          );
+        }
+
+        setBooks(result.data);
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchBooks();
+
+    return () => controller.abort();
   }, []);
 
   return {
-    bookData,
+    books,
     loading,
     error,
   };

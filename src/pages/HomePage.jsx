@@ -4,13 +4,15 @@ import BookSorting from "../components/books/BookSorting";
 import HeroSection from "../components/books/HeroSection";
 import Footer from "../components/layout/Footer";
 import Header from "../components/layout/Header";
+import useBooks from "../hooks/useBooks";
 
 export default function HomePage({ setRoute }) {
+  const { books, loading, error } = useBooks();
   return (
     <>
       <Header setRoute={setRoute} />
 
-      <HeroSection />
+      <HeroSection books={books} />
 
       <main
         id="books-catalog"
@@ -105,7 +107,7 @@ export default function HomePage({ setRoute }) {
           <section className="flex-1 w-full">
             <BookSorting />
 
-            <BookCatalog />
+            <BookCatalog books={books} loading={loading} error={error} />
           </section>
         </div>
       </main>

@@ -1,9 +1,35 @@
-import { useBooks } from "../../hooks";
+import useReadingListCount from "../../hooks/useReadingListCount";
 import FeaturedBook from "./FeaturedBook";
 
-export default function HeroSection() {
-  const { bookData, loading, error } = useBooks();
-  console.log(bookData, loading, error);
+export default function HeroSection({ books = [] }) {
+  const {
+    bookshelfCount,
+    loading: bookshelfLoading,
+    error: bookshelfError,
+  } = useReadingListCount();
+
+  // Total books in the catalog
+  const totalBooks = books.length;
+
+  // Total unique genres
+  const totalCategories = new Set(
+    books.map((book) => book.genre).filter(Boolean),
+  ).size;
+
+  // Average rating across catalog books
+  const averageRating =
+    totalBooks > 0
+      ? (
+          books.reduce((total, book) => total + (Number(book.rating) || 0), 0) /
+          totalBooks
+        ).toFixed(1)
+      : "0.0";
+
+  // Highest-rated book as the featured book
+  const featuredBook =
+    [...books].sort(
+      (a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0),
+    )[0] ?? null;
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#111111] via-[#0E0E0E] to-[#0A0A0A] border-b border-neutral-800 py-10 sm:py-14 lg:py-20">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(0,119,188,0.22),transparent)] pointer-events-none"></div>
@@ -30,7 +56,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="text-neutral-300 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed mb-6 sm:mb-8 font-normal">
-              Explore 50 handpicked engineering classics, productivity
+              Explore {totalBooks} handpicked engineering classics, productivity
               breakthroughs, and timeless literature. Track reading progress in
               real time, filter by genre, and elevate your personal bookshelf.
             </p>
@@ -40,7 +66,7 @@ export default function HeroSection() {
                 href="#books-catalog"
                 className="px-6 py-3.5 bg-[#0077BC] hover:bg-[#006097] text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-lg shadow-[#0077BC]/30 hover:shadow-[#0077BC]/50 hover:-translate-y-0.5 transition-all min-h-[48px]"
               >
-                <span>Explore 50 Books</span>
+                <span>Explore {totalBooks} Books</span>
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -75,7 +101,11 @@ export default function HeroSection() {
                 </svg>
                 <span>My Reading Shelf</span>
                 <span className="reading-list-count px-2 py-0.5 text-xs font-mono-code font-bold bg-[#009866] text-white rounded-full">
-                  4
+                  {bookshelfLoading
+                    ? "..."
+                    : bookshelfError
+                      ? "—"
+                      : bookshelfCount}
                 </span>
               </a>
             </div>
@@ -83,7 +113,7 @@ export default function HeroSection() {
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-6 pt-6 border-t border-neutral-800/80 w-full max-w-xl">
               <div>
                 <div className="font-display text-xl sm:text-2xl lg:text-3xl text-white tracking-tight">
-                  50
+                  {totalBooks}
                 </div>
                 <div className="font-mono-code text-[10px] sm:text-xs text-neutral-400 uppercase tracking-wider">
                   Curated Titles
@@ -91,7 +121,7 @@ export default function HeroSection() {
               </div>
               <div>
                 <div className="font-display text-xl sm:text-2xl lg:text-3xl text-[#0077BC] tracking-tight">
-                  8
+                  {totalCategories}
                 </div>
                 <div className="font-mono-code text-[10px] sm:text-xs text-neutral-400 uppercase tracking-wider">
                   Categories
@@ -99,7 +129,7 @@ export default function HeroSection() {
               </div>
               <div>
                 <div className="font-display text-xl sm:text-2xl lg:text-3xl text-amber-400 tracking-tight">
-                  4.7★
+                  {averageRating}★
                 </div>
                 <div className="font-mono-code text-[10px] sm:text-xs text-neutral-400 uppercase tracking-wider">
                   Avg Rating
