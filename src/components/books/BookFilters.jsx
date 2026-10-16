@@ -4,9 +4,10 @@ export default function BookFilters({
   onGenreChange,
   minRating,
   onRatingChange,
+  handleResetAll,
 }) {
   const ratingOptions = [
-    { value: 0, label: "Any Rating" },
+    { value: 0, label: "Any Rating", suffix: "All" },
     { value: 4.8, label: "4.8+ Stars" },
     { value: 4.6, label: "4.6+ Stars" },
   ];
@@ -15,6 +16,7 @@ export default function BookFilters({
 
   const inactiveGenreClasses =
     "bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700";
+
   return (
     <aside
       id="sidebar-filters"
@@ -38,7 +40,7 @@ export default function BookFilters({
           </h2>
         </div>
         <button
-          id="btn-reset-filters"
+          onClick={handleResetAll}
           className="text-xs font-mono-code font-bold text-neutral-400 hover:text-[#DC2626] transition-colors cursor-pointer"
         >
           Reset All
@@ -83,11 +85,7 @@ export default function BookFilters({
           Minimum Rating
         </label>
         <div className="space-y-2">
-          {[
-            { value: 0, label: "Any Rating", suffix: "All" },
-            { value: 4.8, label: "4.8+ Stars" },
-            { value: 4.6, label: "4.6+ Stars" },
-          ].map((option) => {
+          {ratingOptions.map((option) => {
             const isActive = Number(minRating) === option.value;
 
             return (

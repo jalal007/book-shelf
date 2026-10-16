@@ -81,6 +81,13 @@ export default function HomePage({ setRoute }) {
     return result;
   }, [books, sortBy]);
 
+  const handleResetAll = () => {
+    setSearch("");
+    setSelectedGenre("");
+    setMinRating(0);
+    setSortBy("newest");
+  };
+
   return (
     <>
       <Header setRoute={setRoute} search={search} setSearch={setSearch} />
@@ -181,6 +188,7 @@ export default function HomePage({ setRoute }) {
             onGenreChange={setSelectedGenre}
             minRating={minRating}
             onRatingChange={setMinRating}
+            handleResetAll={handleResetAll}
           />
 
           <section className="flex-1 w-full">
