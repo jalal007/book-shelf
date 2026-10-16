@@ -13,7 +13,7 @@ export default function FeaturedBook({ book }) {
               </span>
             </div>
             <span className="font-mono-code text-xs text-neutral-400 font-semibold">
-              Book #1
+              Book #{book.id}
             </span>
           </div>
 
