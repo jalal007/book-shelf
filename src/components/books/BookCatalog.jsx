@@ -1,18 +1,28 @@
-import useBooks from "../../hooks/useBooks";
 import BookCard from "./BookCard";
 
-export default function BookCatalog() {
-  const { books, loading, error } = useBooks();
+export default function BookCatalog({ books = [], loading, error }) {
   if (loading) {
-    return <p>Loading books...</p>;
+    return (
+      <p className="py-10 text-center" role="status">
+        Searching books...
+      </p>
+    );
   }
 
   if (error) {
-    return <p role="alert">Error: {error}</p>;
+    return (
+      <p className="py-10 text-center text-red-600" role="alert">
+        Unable to load books: {error}
+      </p>
+    );
   }
 
   if (books.length === 0) {
-    return <p>No books found.</p>;
+    return (
+      <p className="py-10 text-center text-gray-500">
+        No books found. Try another search.
+      </p>
+    );
   }
   return (
     <div

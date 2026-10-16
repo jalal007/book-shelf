@@ -1,7 +1,7 @@
 import { useReadingList } from "../../context/ReadingListContext";
 import SearchBar from "./SearchBar";
 
-export default function Header({ setRoute }) {
+export default function Header({ setRoute, search, setSearch }) {
   const { shelfCount, loading } = useReadingList();
   return (
     <header className="sticky top-0 z-40 bg-[#111111]/95 backdrop-blur-md border-b border-neutral-800 transition-all">
@@ -38,7 +38,7 @@ export default function Header({ setRoute }) {
           </a>
 
           <div className="hidden md:flex flex-1 max-w-md mx-4">
-            <SearchBar />
+            <SearchBar search={search} setSearch={setSearch} />
           </div>
 
           <nav className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -88,7 +88,7 @@ export default function Header({ setRoute }) {
         </div>
 
         <div className="md:hidden pb-3 pt-1">
-          <SearchBar />
+          <SearchBar search={search} setSearch={setSearch} />
         </div>
       </div>
     </header>

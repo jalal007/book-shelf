@@ -1,3 +1,4 @@
+import { useState } from "react";
 import BookCatalog from "../components/books/BookCatalog";
 import BookFilters from "../components/books/BookFilters";
 import BookSorting from "../components/books/BookSorting";
@@ -5,12 +6,15 @@ import HeroSection from "../components/books/HeroSection";
 import Footer from "../components/layout/Footer";
 import Header from "../components/layout/Header";
 import useBooks from "../hooks/useBooks";
+import useSearch from "../hooks/useSearch";
 
 export default function HomePage({ setRoute }) {
-  const { books, loading, error } = useBooks();
+  const [search, setSearch] = useState();
+  const debouncedSearch = useSearch(search, 400);
+  const { books, loading, error } = useBooks(debouncedSearch);
   return (
     <>
-      <Header setRoute={setRoute} />
+      <Header setRoute={setRoute} search={search} setSearch={setSearch} />
 
       <HeroSection books={books} setRoute={setRoute} />
 
@@ -105,7 +109,7 @@ export default function HomePage({ setRoute }) {
           <BookFilters />
 
           <section className="flex-1 w-full">
-            <BookSorting />
+            <BookSorting books={books} />
 
             <BookCatalog books={books} loading={loading} error={error} />
           </section>

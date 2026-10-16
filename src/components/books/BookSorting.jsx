@@ -1,4 +1,5 @@
-export default function BookSort() {
+export default function BookSort({ books = [] }) {
+  const totalBooks = books.length;
   return (
     <div className="bg-[#111111] border border-neutral-800 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
       <div className="flex items-center gap-3">
@@ -6,7 +7,7 @@ export default function BookSort() {
           id="books-count"
           className="font-display text-sm sm:text-base text-white tracking-wide uppercase"
         >
-          50 Books available
+          {totalBooks} Books available
         </span>
       </div>
 

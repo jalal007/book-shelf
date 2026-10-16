@@ -3,20 +3,32 @@ import { useEffect, useState } from "react";
 const BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:4020/api";
 
-const useBooks = () => {
+export default function useBooks(search = "") {
   const [books, setBooks] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
 
-    const fetchBooks = async () => {
+    async function fetchBooks() {
       try {
         setLoading(true);
         setError(null);
 
-        const response = await fetch(`${BASE_URL}/books`, {
+        const params = new URLSearchParams();
+        const query = search.trim();
+
+        if (query) {
+          params.set("search", query);
+        }
+
+        const queryString = params.toString();
+        const url = queryString
+          ? `${BASE_URL}/books?${queryString}`
+          : `${BASE_URL}/books`;
+
+        const response = await fetch(url, {
           signal: controller.signal,
         });
 
@@ -42,18 +54,12 @@ const useBooks = () => {
           setLoading(false);
         }
       }
-    };
+    }
 
     fetchBooks();
 
     return () => controller.abort();
-  }, []);
+  }, [search]);
 
-  return {
-    books,
-    loading,
-    error,
-  };
-};
-
-export default useBooks;
+  return { books, loading, error };
+}
