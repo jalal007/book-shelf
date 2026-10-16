@@ -1,13 +1,8 @@
-import useReadingListCount from "../../hooks/useReadingListCount";
+import { useReadingList } from "../../context/ReadingListContext";
 import FeaturedBook from "./FeaturedBook";
 
-export default function HeroSection({ books = [] }) {
-  const {
-    bookshelfCount,
-    loading: bookshelfLoading,
-    error: bookshelfError,
-  } = useReadingListCount();
-
+export default function HeroSection({ setRoute, books = [] }) {
+  const { shelfCount, loading } = useReadingList();
   // Total books in the catalog
   const totalBooks = books.length;
 
@@ -82,9 +77,9 @@ export default function HeroSection({ books = [] }) {
                 </svg>
               </a>
 
-              <a
-                href="reading-list.html"
-                className="px-6 py-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider border border-neutral-700 flex items-center justify-center gap-2.5 hover:-translate-y-0.5 transition-all min-h-[48px]"
+              <button
+                onClick={() => setRoute("shelf")}
+                className="px-6 py-3.5 bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 hover:text-white font-mono-code font-bold rounded-xl text-xs sm:text-sm uppercase tracking-wider border border-neutral-700 flex items-center justify-center gap-2.5 hover:-translate-y-0.5 transition-all min-h-[48px] cursor-pointer"
               >
                 <svg
                   className="w-4 h-4 text-[#009866]"
@@ -101,13 +96,9 @@ export default function HeroSection({ books = [] }) {
                 </svg>
                 <span>My Reading Shelf</span>
                 <span className="reading-list-count px-2 py-0.5 text-xs font-mono-code font-bold bg-[#009866] text-white rounded-full">
-                  {bookshelfLoading
-                    ? "..."
-                    : bookshelfError
-                      ? "—"
-                      : bookshelfCount}
+                  {loading ? "..." : shelfCount}
                 </span>
-              </a>
+              </button>
             </div>
 
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-6 pt-6 border-t border-neutral-800/80 w-full max-w-xl">

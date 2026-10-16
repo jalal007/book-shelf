@@ -1,6 +1,9 @@
+import { useReadingList } from "../../context/ReadingListContext";
 import ShelfItem from "./ShelfItem";
-
 export default function ShelfList() {
+  const { readingList, loading, error } = useReadingList();
+  if (loading) return <p>Loading your shelf...</p>;
+  if (error) return <p role="alert">{error}</p>;
   return (
     <section>
       <div className="flex items-center justify-between mb-4">
@@ -13,7 +16,9 @@ export default function ShelfList() {
       </div>
 
       <div id="reading-list-grid" className="flex flex-col gap-4">
-        <ShelfItem />
+        {readingList.map((item) => (
+          <ShelfItem key={item.id} item={item} />
+        ))}
       </div>
     </section>
   );

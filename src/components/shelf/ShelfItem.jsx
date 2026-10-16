@@ -1,30 +1,31 @@
 import ReadingProgress from "./ReadingProgress";
 
-export default function ShelfItem() {
+export default function ShelfItem({ item }) {
   return (
     <div className="bg-[#111111] rounded-2xl border border-neutral-800 p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between shadow-lg hover:border-neutral-700 transition-all">
       <div className="flex gap-4 sm:gap-5 items-center flex-1 w-full">
         <div className="w-16 h-24 sm:w-20 sm:h-28 bg-neutral-900 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center p-1 border border-neutral-800">
           <img
-            src="assets/images/books/book-1.svg"
-            alt="Clean Code"
+            src={item.book.coverImage}
+            alt={item.book.title}
             className="h-full w-auto object-contain rounded"
           />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
             <span className="px-2 py-0.5 bg-neutral-800 text-neutral-300 text-[11px] sm:text-xs font-mono-code rounded font-medium">
-              Tech
+              {item.book.genre}
             </span>
             <span className="text-xs text-amber-400 font-mono-code font-bold">
-              ★ 4.8
+              ★ {item.book.rating}
             </span>
           </div>
           <h3 className="font-display text-base sm:text-lg text-white mb-1 truncate">
-            Clean Code
+            {item.book.title}
           </h3>
           <p className="text-xs sm:text-sm text-neutral-400 truncate">
-            By <span className="text-neutral-200">Sumit Saha</span> • 2024
+            By <span className="text-neutral-200">{item.book.author}</span> •{" "}
+            {item.book.publishedYear}
           </p>
         </div>
       </div>

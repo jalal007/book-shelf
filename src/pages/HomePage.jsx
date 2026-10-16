@@ -12,7 +12,7 @@ export default function HomePage({ setRoute }) {
     <>
       <Header setRoute={setRoute} />
 
-      <HeroSection books={books} />
+      <HeroSection books={books} setRoute={setRoute} />
 
       <main
         id="books-catalog"
