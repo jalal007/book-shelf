@@ -1,4 +1,4 @@
-export default function BookSort({ books = [] }) {
+export default function BookSort({ books = [], sortBy, onSortChange }) {
   const totalBooks = books.length;
   return (
     <div className="bg-[#111111] border border-neutral-800 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
@@ -20,8 +20,10 @@ export default function BookSort({ books = [] }) {
         </label>
         <div className="relative flex-1 sm:flex-initial">
           <select
-            id="sort-select"
-            className="w-full sm:w-auto appearance-none bg-neutral-900 border border-neutral-700 text-white text-xs font-mono-code font-bold rounded-xl pl-3.5 pr-8 py-2.5 focus:outline-none focus:border-[#0077BC] cursor-pointer min-h-[44px]"
+            id="book-sort"
+            value={sortBy}
+            onChange={(event) => onSortChange(event.target.value)}
+            className="w-full rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-3 text-sm text-white outline-none focus:border-[#0077BC]"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>

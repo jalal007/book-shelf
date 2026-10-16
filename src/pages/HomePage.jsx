@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import BookCatalog from "../components/books/BookCatalog";
 import BookFilters from "../components/books/BookFilters";
 import BookSorting from "../components/books/BookSorting";
@@ -11,7 +11,76 @@ import useSearch from "../hooks/useSearch";
 export default function HomePage({ setRoute }) {
   const [search, setSearch] = useState();
   const debouncedSearch = useSearch(search, 400);
-  const { books, loading, error } = useBooks(debouncedSearch);
+  const [selectedGenre, setSelectedGenre] = useState("");
+  const [minRating, setMinRating] = useState(0);
+  const [sortBy, setSortBy] = useState("newest");
+  const { books, loading, error } = useBooks(
+    debouncedSearch,
+    selectedGenre,
+    minRating,
+  );
+  const [genres, setGenres] = useState([]);
+  const [genreError, setGenreError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchGenres() {
+      try {
+        setGenreError("");
+
+        const response = await fetch("http://localhost:4020/api/genres", {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch genres.");
+        }
+
+        const result = await response.json();
+
+        if (!Array.isArray(result?.data)) {
+          throw new Error("Invalid genres response.");
+        }
+
+        setGenres(result.data);
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setGenreError(err.message);
+        }
+      }
+    }
+
+    fetchGenres();
+
+    return () => controller.abort();
+  }, []);
+
+  const sortedBooks = useMemo(() => {
+    const result = [...books];
+
+    switch (sortBy) {
+      case "oldest":
+        result.sort(
+          (a, b) => Number(a.publishedYear) - Number(b.publishedYear),
+        );
+        break;
+
+      case "rating":
+        result.sort((a, b) => Number(b.rating) - Number(a.rating));
+        break;
+
+      case "newest":
+      default:
+        result.sort(
+          (a, b) => Number(b.publishedYear) - Number(a.publishedYear),
+        );
+        break;
+    }
+
+    return result;
+  }, [books, sortBy]);
+
   return (
     <>
       <Header setRoute={setRoute} search={search} setSearch={setSearch} />
@@ -106,12 +175,22 @@ export default function HomePage({ setRoute }) {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-8 items-start">
-          <BookFilters />
+          <BookFilters
+            genres={genres}
+            selectedGenre={selectedGenre}
+            onGenreChange={setSelectedGenre}
+            minRating={minRating}
+            onRatingChange={setMinRating}
+          />
 
           <section className="flex-1 w-full">
-            <BookSorting books={books} />
+            <BookSorting
+              books={books}
+              sortBy={sortBy}
+              onSortChange={setSortBy}
+            />
 
-            <BookCatalog books={books} loading={loading} error={error} />
+            <BookCatalog books={sortedBooks} loading={loading} error={error} />
           </section>
         </div>
       </main>

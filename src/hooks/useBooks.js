@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 const BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:4020/api";
 
-export default function useBooks(search = "") {
+export default function useBooks(search = "", genre = "", minRating = 0) {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -14,19 +14,24 @@ export default function useBooks(search = "") {
     async function fetchBooks() {
       try {
         setLoading(true);
-        setError(null);
+        setError("");
 
         const params = new URLSearchParams();
-        const query = search.trim();
 
-        if (query) {
-          params.set("search", query);
+        if (search.trim()) {
+          params.set("search", search.trim());
+        }
+
+        if (genre) {
+          params.set("genre", genre);
+        }
+
+        if (Number(minRating) > 0) {
+          params.set("minRating", String(minRating));
         }
 
         const queryString = params.toString();
-        const url = queryString
-          ? `${BASE_URL}/books?${queryString}`
-          : `${BASE_URL}/books`;
+        const url = `${BASE_URL}/books${queryString ? `?${queryString}` : ""}`;
 
         const response = await fetch(url, {
           signal: controller.signal,
@@ -38,16 +43,15 @@ export default function useBooks(search = "") {
 
         const result = await response.json();
 
-        if (!Array.isArray(result.data)) {
-          throw new Error(
-            "Invalid API response: expected data.data to be an array.",
-          );
+        if (!Array.isArray(result?.data)) {
+          throw new Error("Invalid API response: expected a books array.");
         }
 
         setBooks(result.data);
       } catch (err) {
         if (err.name !== "AbortError") {
-          setError(err.message);
+          setError(err.message || "Something went wrong.");
+          setBooks([]);
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -59,7 +63,7 @@ export default function useBooks(search = "") {
     fetchBooks();
 
     return () => controller.abort();
-  }, [search]);
+  }, [search, genre, minRating]);
 
   return { books, loading, error };
 }

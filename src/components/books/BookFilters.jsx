@@ -1,4 +1,20 @@
-export default function BookFilters() {
+export default function BookFilters({
+  genres = [],
+  selectedGenre,
+  onGenreChange,
+  minRating,
+  onRatingChange,
+}) {
+  const ratingOptions = [
+    { value: 0, label: "Any Rating" },
+    { value: 4.8, label: "4.8+ Stars" },
+    { value: 4.6, label: "4.6+ Stars" },
+  ];
+
+  const activeGenreClasses = "bg-[#0077BC] text-white border-[#0077BC]";
+
+  const inactiveGenreClasses =
+    "bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700";
   return (
     <aside
       id="sidebar-filters"
@@ -35,59 +51,30 @@ export default function BookFilters() {
         </label>
         <div className="flex flex-wrap gap-2" id="genre-filter-group">
           <button
-            data-genre="all"
-            className="filter-genre px-3.5 py-1.5 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer bg-[#0077BC] text-white border-[#0077BC]"
+            type="button"
+            onClick={() => onGenreChange("")}
+            aria-pressed={selectedGenre === ""}
+            className={`rounded-lg border px-3.5 py-2 text-xs font-bold ${
+              selectedGenre === "" ? activeGenreClasses : inactiveGenreClasses
+            }`}
           >
             All Genres
           </button>
-          <button
-            data-genre="Tech"
-            className="filter-genre px-3.5 py-1.5 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
-          >
-            Tech
-          </button>
-          <button
-            data-genre="Productivity"
-            className="filter-genre px-3.5 py-1.5 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
-          >
-            Productivity
-          </button>
-          <button
-            data-genre="Sci-Fi"
-            className="filter-genre px-3.5 py-1.5 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
-          >
-            Sci-Fi
-          </button>
-          <button
-            data-genre="History"
-            className="filter-genre px-3.5 py-1.5 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
-          >
-            History
-          </button>
-          <button
-            data-genre="Business"
-            className="filter-genre px-3.5 py-1.5 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
-          >
-            Business
-          </button>
-          <button
-            data-genre="Psychology"
-            className="filter-genre px-3.5 py-1.5 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
-          >
-            Psychology
-          </button>
-          <button
-            data-genre="Philosophy"
-            className="filter-genre px-3.5 py-1.5 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
-          >
-            Philosophy
-          </button>
-          <button
-            data-genre="Fiction"
-            className="filter-genre px-3.5 py-1.5 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
-          >
-            Fiction
-          </button>
+          {genres.map((genre) => (
+            <button
+              key={genre}
+              type="button"
+              onClick={() => onGenreChange(genre)}
+              aria-pressed={selectedGenre === genre}
+              className={`rounded-lg border px-3.5 py-2 text-xs font-bold ${
+                selectedGenre === genre
+                  ? activeGenreClasses
+                  : inactiveGenreClasses
+              }`}
+            >
+              {genre}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -96,31 +83,42 @@ export default function BookFilters() {
           Minimum Rating
         </label>
         <div className="space-y-2">
-          <button
-            data-rating="0"
-            className="filter-rating w-full text-left px-3.5 py-2 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer flex items-center justify-between bg-[#0077BC] text-white border-[#0077BC]"
-          >
-            <span>Any Rating</span>
-            <span>All</span>
-          </button>
-          <button
-            data-rating="4.8"
-            className="filter-rating w-full text-left px-3.5 py-2 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer flex items-center justify-between bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
-          >
-            <span className="flex items-center gap-1 text-amber-400">
-              ★ ★ ★ ★ ★
-            </span>
-            <span>4.8+ Stars</span>
-          </button>
-          <button
-            data-rating="4.6"
-            className="filter-rating w-full text-left px-3.5 py-2 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer flex items-center justify-between bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
-          >
-            <span className="flex items-center gap-1 text-amber-400">
-              ★ ★ ★ ★ ☆
-            </span>
-            <span>4.6+ Stars</span>
-          </button>
+          {[
+            { value: 0, label: "Any Rating", suffix: "All" },
+            { value: 4.8, label: "4.8+ Stars" },
+            { value: 4.6, label: "4.6+ Stars" },
+          ].map((option) => {
+            const isActive = Number(minRating) === option.value;
+
+            return (
+              <button
+                key={option.value}
+                type="button"
+                data-rating={option.value}
+                onClick={() => onRatingChange(option.value)}
+                aria-pressed={isActive}
+                className={`filter-rating w-full text-left px-3.5 py-2 rounded-lg text-xs font-bold font-mono-code border transition-all cursor-pointer flex items-center justify-between ${
+                  isActive
+                    ? "bg-[#0077BC] text-white border-[#0077BC]"
+                    : "bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
+                }`}
+              >
+                {option.value === 0 ? (
+                  <>
+                    <span>{option.label}</span>
+                    <span>{option.suffix}</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="flex items-center gap-1 text-amber-400">
+                      {option.value === 4.8 ? "★ ★ ★ ★ ★" : "★ ★ ★ ★ ☆"}
+                    </span>
+                    <span>{option.label}</span>
+                  </>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
