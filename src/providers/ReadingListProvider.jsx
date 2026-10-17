@@ -4,8 +4,8 @@ import ReadingListContext from "../context/ReadingListContext";
 import readingListReducer from "../reducers/readingListReducer";
 
 import {
-  getReadingList,
   addBookToShelf,
+  getReadingList,
   removeBookFromShelf,
   updateReadingProgress,
 } from "../api/readingListService";
@@ -79,26 +79,14 @@ export default function ReadingListProvider({ children }) {
     }
   }
 
-  async function removeFromShelf(bookId) {
-    const entry = readingList.find(
-      (item) => Number(item.bookId) === Number(bookId),
-    );
+  const removeFromShelf = async (bookId) => {
+    const item = readingList.find((item) => item.bookId === bookId);
 
-    if (!entry) return;
+    if (!item) return;
 
-    setPendingBookIds((ids) => [...ids, bookId]);
-
-    try {
-      setError(null);
-      await removeBookFromShelf(entry.id);
-      await refreshReadingList();
-    } catch (err) {
-      setError(err.message);
-      throw err;
-    } finally {
-      setPendingBookIds((ids) => ids.filter((id) => id !== bookId));
-    }
-  }
+    await removeBookFromShelf(item.id);
+    await refreshReadingList();
+  };
 
   const updateProgress = async (readingListId, progress) => {
     await updateReadingProgress(readingListId, progress);

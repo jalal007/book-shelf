@@ -1,6 +1,6 @@
 import ReadingProgress from "./ReadingProgress";
 
-export default function ShelfItem({ item, updateProgress }) {
+export default function ShelfItem({ item, updateProgress, removeFromShelf }) {
   return (
     <div className="bg-[#111111] rounded-2xl border border-neutral-800 p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between shadow-lg hover:border-neutral-700 transition-all">
       <div className="flex gap-4 sm:gap-5 items-center flex-1 w-full">
@@ -38,7 +38,7 @@ export default function ShelfItem({ item, updateProgress }) {
 
       <div className="hidden lg:flex w-full lg:w-auto justify-end">
         <button
-          data-reading-id="1"
+          onClick={() => removeFromShelf(item.book.id)}
           className="btn-remove-reading-item px-4 py-2.5 bg-neutral-900 hover:bg-[#DC2626] text-neutral-300 hover:text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors border border-neutral-700 hover:border-red-600 flex items-center gap-2 cursor-pointer min-h-[44px]"
           title="Remove from Shelf"
         >

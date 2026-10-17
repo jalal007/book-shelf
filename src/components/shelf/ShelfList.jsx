@@ -1,9 +1,17 @@
 import { useReadingList } from "../../context/ReadingListContext";
 import ShelfItem from "./ShelfItem";
 export default function ShelfList() {
-  const { readingList, loading, error, updateProgress } = useReadingList();
+  const { readingList, loading, error, updateProgress, removeFromShelf } =
+    useReadingList();
   if (loading) return <p>Loading your shelf...</p>;
   if (error) return <p role="alert">{error}</p>;
+  if (readingList.length === 0) {
+    return (
+      <p className="py-10 text-center text-gray-500">
+        No books found. Add from Book Cataloge.
+      </p>
+    );
+  }
   return (
     <section>
       <div className="flex items-center justify-between mb-4">
@@ -21,6 +29,7 @@ export default function ShelfList() {
             key={item.id}
             item={item}
             updateProgress={updateProgress}
+            removeFromShelf={removeFromShelf}
           />
         ))}
       </div>
