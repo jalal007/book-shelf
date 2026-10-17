@@ -1,4 +1,13 @@
-export default function ReadingSummary() {
+export default function ReadingSummary({ readingList = [] }) {
+  const totalBooks = readingList.length;
+
+  const currentlyReading = readingList.filter(
+    (item) => Number(item.progress) > 0 && Number(item.progress) < 100,
+  ).length;
+
+  const completedBooks = readingList.filter(
+    (item) => Number(item.progress) === 100,
+  ).length;
   return (
     <section className="mb-10">
       <h2 className="font-display text-base sm:text-lg text-white uppercase tracking-wider mb-4 flex items-center gap-2">
@@ -29,7 +38,7 @@ export default function ReadingSummary() {
               id="summary-total-books"
               className="font-display text-3xl sm:text-4xl text-white tracking-tight"
             >
-              4
+              {totalBooks}
             </p>
           </div>
           <div className="w-11 h-11 sm:w-12 sm:h-12 bg-neutral-900 rounded-xl flex items-center justify-center text-[#0077BC] border border-neutral-800">
@@ -59,7 +68,7 @@ export default function ReadingSummary() {
               id="summary-reading-books"
               className="font-display text-3xl sm:text-4xl text-[#D97706] tracking-tight"
             >
-              2
+              {currentlyReading}
             </p>
             <span className="text-[11px] font-mono-code text-neutral-500">
               Progress: 1% – 99%
@@ -92,7 +101,7 @@ export default function ReadingSummary() {
               id="summary-completed-books"
               className="font-display text-3xl sm:text-4xl text-[#009866] tracking-tight"
             >
-              1
+              {completedBooks}
             </p>
             <span className="text-[11px] font-mono-code text-neutral-500">
               Progress: 100%

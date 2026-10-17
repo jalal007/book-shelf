@@ -47,3 +47,18 @@ export async function removeBookFromShelf(readingListId) {
     method: "DELETE",
   });
 }
+
+export async function updateReadingProgress(readingListId, progress) {
+  const allowedProgress = [0, 25, 50, 75, 100];
+
+  if (!allowedProgress.includes(Number(progress))) {
+    throw new Error("Invalid reading progress.");
+  }
+
+  return request(`/reading-list/${readingListId}`, {
+    method: "PATCH",
+    body: JSON.stringify({
+      progress: Number(progress),
+    }),
+  });
+}

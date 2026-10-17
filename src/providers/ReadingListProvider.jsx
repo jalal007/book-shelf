@@ -7,6 +7,7 @@ import {
   getReadingList,
   addBookToShelf,
   removeBookFromShelf,
+  updateReadingProgress,
 } from "../api/readingListService";
 
 export default function ReadingListProvider({ children }) {
@@ -99,6 +100,18 @@ export default function ReadingListProvider({ children }) {
     }
   }
 
+  const updateProgress = async (readingListId, progress) => {
+    await updateReadingProgress(readingListId, progress);
+
+    dispatch({
+      type: "UPDATE_PROGRESS",
+      payload: {
+        id: readingListId,
+        progress: Number(progress),
+      },
+    });
+  };
+
   const value = {
     readingList,
     shelfCount: readingList.length,
@@ -108,6 +121,7 @@ export default function ReadingListProvider({ children }) {
     isBookOnShelf,
     addToShelf,
     removeFromShelf,
+    updateProgress,
   };
 
   return (

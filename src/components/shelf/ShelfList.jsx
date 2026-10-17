@@ -1,7 +1,7 @@
 import { useReadingList } from "../../context/ReadingListContext";
 import ShelfItem from "./ShelfItem";
 export default function ShelfList() {
-  const { readingList, loading, error } = useReadingList();
+  const { readingList, loading, error, updateProgress } = useReadingList();
   if (loading) return <p>Loading your shelf...</p>;
   if (error) return <p role="alert">{error}</p>;
   return (
@@ -17,7 +17,11 @@ export default function ShelfList() {
 
       <div id="reading-list-grid" className="flex flex-col gap-4">
         {readingList.map((item) => (
-          <ShelfItem key={item.id} item={item} />
+          <ShelfItem
+            key={item.id}
+            item={item}
+            updateProgress={updateProgress}
+          />
         ))}
       </div>
     </section>

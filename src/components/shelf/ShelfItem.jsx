@@ -1,6 +1,6 @@
 import ReadingProgress from "./ReadingProgress";
 
-export default function ShelfItem({ item }) {
+export default function ShelfItem({ item, updateProgress }) {
   return (
     <div className="bg-[#111111] rounded-2xl border border-neutral-800 p-4 sm:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 items-start lg:items-center justify-between shadow-lg hover:border-neutral-700 transition-all">
       <div className="flex gap-4 sm:gap-5 items-center flex-1 w-full">
@@ -30,7 +30,11 @@ export default function ShelfItem({ item }) {
         </div>
       </div>
 
-      <ReadingProgress />
+      <ReadingProgress
+        readingListId={item.id}
+        progress={item.progress}
+        onChange={(progress) => updateProgress(item.id, progress)}
+      />
 
       <div className="hidden lg:flex w-full lg:w-auto justify-end">
         <button
