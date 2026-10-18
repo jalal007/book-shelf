@@ -7,9 +7,25 @@ export default function ShelfList() {
   if (error) return <p role="alert">{error}</p>;
   if (readingList.length === 0) {
     return (
-      <p className="py-10 text-center text-gray-500">
-        No books found. Add from Book Cataloge.
-      </p>
+      <div className="bg-[#111111] rounded-2xl border border-neutral-800 p-8 sm:p-12 text-center space-y-3">
+        <div className="max-w-md mx-auto space-y-1">
+          <h3 className="text-2xl font-bold text-white tracking-tight mb-4">
+            Your reading shelf is empty
+          </h3>
+          <p className="text-xs text-zinc-400">
+            You haven't added any books to your shelf yet. Explore the catalog
+            and add a book to start your reading journey.
+          </p>
+        </div>
+        <div className="pt-2 flex items-center justify-center gap-2">
+          <a
+            href="/"
+            className="px-3.5 py-2 text-xs font-medium rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 shadow-sm transition-all cursor-pointer font-semibold"
+          >
+            Explore Books
+          </a>
+        </div>
+      </div>
     );
   }
   return (

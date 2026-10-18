@@ -19,6 +19,7 @@ export default function HomePage({ setRoute }) {
     selectedGenre,
     minRating,
   );
+  const { books: allBooks } = useBooks();
   const [genres, setGenres] = useState([]);
   const [genreError, setGenreError] = useState("");
 
@@ -92,7 +93,7 @@ export default function HomePage({ setRoute }) {
     <>
       <Header setRoute={setRoute} search={search} setSearch={setSearch} />
 
-      <HeroSection books={books} setRoute={setRoute} />
+      <HeroSection books={allBooks} setRoute={setRoute} />
 
       <main
         id="books-catalog"
