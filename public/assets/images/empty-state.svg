@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" width="144" height="144" role="img" aria-label="Empty reading shelf">
+  <rect x="20" y="30" width="120" height="100" rx="16" fill="#1B1B1B" stroke="#343434" stroke-width="2"/>
+  <rect x="36" y="48" width="40" height="8" rx="4" fill="#0077BC"/>
+  <rect x="36" y="64" width="88" height="6" rx="3" fill="#454545"/>
+  <rect x="36" y="78" width="65" height="6" rx="3" fill="#454545"/>
+  <circle cx="115" cy="105" r="28" fill="#0077BC" stroke="#ffffff" stroke-width="2"/>
+  <path d="M106 105H124M115 96V114" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

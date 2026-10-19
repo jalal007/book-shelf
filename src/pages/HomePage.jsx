@@ -199,7 +199,12 @@ export default function HomePage({ setRoute }) {
               onSortChange={setSortBy}
             />
 
-            <BookCatalog books={sortedBooks} loading={loading} error={error} />
+            <BookCatalog
+              books={sortedBooks}
+              loading={loading}
+              error={error}
+              handleResetAll={handleResetAll}
+            />
           </section>
         </div>
       </main>
