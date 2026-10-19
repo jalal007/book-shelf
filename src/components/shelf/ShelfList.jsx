@@ -7,12 +7,12 @@ export default function ShelfList() {
   if (error) return <p role="alert">{error}</p>;
   if (readingList.length === 0) {
     return (
-      <div className="bg-[#111111] rounded-2xl border border-neutral-800 p-8 sm:p-12 text-center space-y-3">
+      <div className="bg-[#111111] rounded-2xl border border-neutral-800 p-6 sm:p-8 text-center space-y-3">
         <div className="max-w-md mx-auto space-y-1">
           <img
             src="assets/images/empty-state.svg"
             alt="No Projects Found"
-            class="w-36 h-auto mx-auto opacity-90"
+            class="w-30 h-auto mx-auto opacity-90"
           />
           <h3 className="text-2xl font-bold text-white tracking-tight mb-4">
             Your reading shelf is empty

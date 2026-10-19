@@ -45,7 +45,7 @@ export default function ReadingProgress({
           value={currentProgress}
           disabled={disabled}
           onChange={(event) => onChange(Number(event.target.value))}
-          className="w-full rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2.5 text-sm text-white outline-none focus:border-[#0077BC] disabled:cursor-not-allowed disabled:opacity-50"
+          className="progress-select bg-neutral-900 border border-neutral-700 text-white text-xs rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-[#0077BC] focus:border-transparent outline-none flex-1 font-mono-code cursor-pointer min-h-[44px]"
         >
           {PROGRESS_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>

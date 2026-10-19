@@ -56,7 +56,7 @@ export default function BookFilters({
             type="button"
             onClick={() => onGenreChange("")}
             aria-pressed={selectedGenre === ""}
-            className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-bold ${
+            className={`cursor-pointer rounded-lg border px-3.5 py-1.5 text-xs font-bold font-mono-code ${
               selectedGenre === "" ? activeGenreClasses : inactiveGenreClasses
             }`}
           >
@@ -68,7 +68,7 @@ export default function BookFilters({
               type="button"
               onClick={() => onGenreChange(genre)}
               aria-pressed={selectedGenre === genre}
-              className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-bold ${
+              className={`cursor-pointer rounded-lg border px-3.5 py-1.5 text-xs font-bold font-mono-code ${
                 selectedGenre === genre
                   ? activeGenreClasses
                   : inactiveGenreClasses

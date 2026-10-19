@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import BookCatalog from "../components/books/BookCatalog";
 import BookFilters from "../components/books/BookFilters";
 import BookSorting from "../components/books/BookSorting";
@@ -57,30 +57,26 @@ export default function HomePage({ setRoute }) {
     return () => controller.abort();
   }, []);
 
-  const sortedBooks = useMemo(() => {
-    const result = [...books];
+  const sortedBooks = [...books];
 
-    switch (sortBy) {
-      case "oldest":
-        result.sort(
-          (a, b) => Number(a.publishedYear) - Number(b.publishedYear),
-        );
-        break;
+  switch (sortBy) {
+    case "oldest":
+      sortedBooks.sort(
+        (a, b) => Number(a.publishedYear) - Number(b.publishedYear),
+      );
+      break;
 
-      case "rating":
-        result.sort((a, b) => Number(b.rating) - Number(a.rating));
-        break;
+    case "rating":
+      sortedBooks.sort((a, b) => Number(b.rating) - Number(a.rating));
+      break;
 
-      case "newest":
-      default:
-        result.sort(
-          (a, b) => Number(b.publishedYear) - Number(a.publishedYear),
-        );
-        break;
-    }
-
-    return result;
-  }, [books, sortBy]);
+    case "newest":
+    default:
+      sortedBooks.sort(
+        (a, b) => Number(b.publishedYear) - Number(a.publishedYear),
+      );
+      break;
+  }
 
   const handleResetAll = () => {
     setSearch("");

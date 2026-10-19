@@ -3,15 +3,13 @@ import FeaturedBook from "./FeaturedBook";
 
 export default function HeroSection({ setRoute, books = [] }) {
   const { shelfCount, loading } = useReadingList();
-  // Total books in the catalog
+
   const totalBooks = books.length;
 
-  // Total unique genres
   const totalCategories = new Set(
     books.map((book) => book.genre).filter(Boolean),
   ).size;
 
-  // Average rating across catalog books
   const averageRating =
     totalBooks > 0
       ? (
@@ -20,11 +18,11 @@ export default function HeroSection({ setRoute, books = [] }) {
         ).toFixed(1)
       : "0.0";
 
-  // Highest-rated book as the featured book
   const featuredBook =
     [...books].sort(
       (a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0),
     )[0] ?? null;
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#111111] via-[#0E0E0E] to-[#0A0A0A] border-b border-neutral-800 py-10 sm:py-14 lg:py-20">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(0,119,188,0.22),transparent)] pointer-events-none"></div>
