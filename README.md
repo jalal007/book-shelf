@@ -1,4 +1,4 @@
-# BookShelf --- Personal Reading Library
+# BookShelf - Personal Reading Library
 
 ![React](https://img.shields.io/badge/React-JavaScript-61DAFB?logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-Development-646CFF?logo=vite&logoColor=white)
@@ -112,15 +112,6 @@ src/
   completed books.
 - Update the shelf without reloading the page.
 
-### Interface and state
-
-- Responsive interface styled with Tailwind CSS.
-- Client-side sorting of catalog results.
-- State-based navigation without React Router.
-- Shared reading-list state using Context API and `useReducer`.
-- Loading, error, and empty states for API requests.
-- Uses the browser Fetch API rather than Axios.
-
 ---
 
 ## Technology Stack
@@ -144,8 +135,6 @@ src/
 - The BookShelf REST API backend running locally on port `4020`
 
 ### 1. Clone the repository
-
-Replace the placeholders with your repository URL and project directory.
 
 ```bash
 git clone https://github.com/jalal007/book-shelf.git
@@ -175,7 +164,7 @@ VITE_API_BASE_URL=http://localhost:4020/api
 
 ### 4. Start the backend
 
-Start the provided BookShelf API and confirm that it is available at
+Start the BookShelf API and confirm that it is available at
 `http://localhost:4020/api`.
 
 ### 5. Start the frontend
@@ -196,8 +185,7 @@ npm run preview
 ## Usage Guide
 
 1.  Open the Home page to browse the book catalog.
-2.  Enter a search term to find books. Leading spaces are removed from
-    the search input.
+2.  Enter a search term to find books.
 3.  Choose a genre or minimum rating to narrow the results.
 4.  Sort results by newest, oldest, or rating.
 5.  Select **Add to Shelf** on a book to save it to your reading list.
@@ -238,8 +226,7 @@ npm run preview
 
 3.  Follow the existing project structure and keep changes focused.
 
-4.  Use JavaScript and Fetch API. Do not introduce TypeScript, Axios, or
-    React Router unless project requirements change.
+4.  Use JavaScript and Fetch API.
 
 5.  Test relevant API and UI states, including loading, error, empty,
     and success states.
@@ -271,7 +258,6 @@ You are free to use, modify, and distribute this project according to the terms 
   API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
 - [MDN:
   Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
-- BookShelf REST API documentation supplied with the project
 
 ---
 
