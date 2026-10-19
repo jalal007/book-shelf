@@ -1,29 +1,10 @@
 # BookShelf --- Personal Reading Library
 
-```{=html}
-<p align="center">
-```
-
-`<strong>`{=html}A React-powered book discovery and reading-list
-application`</strong>`{=html}
-
-```{=html}
-</p>
-```
-
-```{=html}
-<p align="center">
-```
-
 ![React](https://img.shields.io/badge/React-JavaScript-61DAFB?logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-Development-646CFF?logo=vite&logoColor=white)
 ![Tailwind
 CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
 ![API](https://img.shields.io/badge/API-Fetch-005571)
-
-```{=html}
-</p>
-```
 
 ## Overview
 
@@ -33,9 +14,7 @@ catalog, filter by genre and minimum rating, sort results, and manage a
 personal reading shelf. Books can be added to or removed from the shelf,
 and reading progress can be updated from not started through completion.
 
-The application uses a local REST API for book and reading-list data.
-React state and Context API keep the reading shelf and its count
-synchronized across the interface.
+---
 
 ## Mind Map
 
@@ -65,6 +44,8 @@ mindmap
       Tailwind CSS
       State-based navigation
 ```
+
+---
 
 ## Folder Structure
 
@@ -107,6 +88,8 @@ src/
 └── index.css
 ```
 
+---
+
 ## Features
 
 ### Book discovery
@@ -138,6 +121,8 @@ src/
 - Loading, error, and empty states for API requests.
 - Uses the browser Fetch API rather than Axios.
 
+---
+
 ## Technology Stack
 
 - **React** --- component-based UI
@@ -148,13 +133,15 @@ src/
 - **Context API and `useReducer`** --- shared reading-list state
 - **REST API** --- book catalog and reading-list persistence
 
-## Prerequisites
+---
+
+## Installation and Setup
+
+### Prerequisites
 
 - Node.js (a version supported by the project's Vite setup)
 - npm
 - The BookShelf REST API backend running locally on port `4020`
-
-## Installation and Setup
 
 ### 1. Clone the repository
 
@@ -204,6 +191,8 @@ npm run build
 npm run preview
 ```
 
+---
+
 ## Usage Guide
 
 1.  Open the Home page to browse the book catalog.
@@ -218,12 +207,24 @@ npm run preview
 9.  When the shelf is empty, use the empty-state action to return to the
     catalog.
 
-## Screenshots and Demo
+---
 
-Home page and catalog `screenshots/home-page.png`
-Reading shelf page `screenshots/reading-shelf.png`
+## 📸 Screenshot / Demo
 
-**Live demo:** https://bookshelf-jalal.vercel.app/
+### Screenshot
+
+![Home page and catalog](./screenshots/home-page.png)
+![Reading shelf page](./screenshots/reading-shelf.png)
+
+### Live Demo
+
+🔗 **Live Demo:** https://bookshelf-jalal.vercel.app/
+
+### GitHub Repository
+
+🔗 **Repository:** https://github.com/jalal007/book-shelf
+
+---
 
 ## Contribution Guidelines
 
@@ -251,9 +252,15 @@ Reading shelf page `screenshots/reading-shelf.png`
 
 7.  Push the branch and open a pull request explaining the changes.
 
+---
+
 ## License
 
-A license has not yet been specified.
+This project is licensed under the **MIT License**.
+
+You are free to use, modify, and distribute this project according to the terms of the license.
+
+---
 
 ## Credits and References
 
@@ -268,4 +275,14 @@ A license has not yet been specified.
 
 ---
 
-Made for the BookShelf project.
+## Author
+
+**Jalal Ahamad**
+
+Senior Frontend Developer
+
+**Frontend:** React.js · Vue.js · JavaScript · Tailwind CSS
+
+---
+
+⭐ If you like this project, consider giving it a **star** on GitHub.
