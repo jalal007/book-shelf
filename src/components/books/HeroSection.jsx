@@ -37,7 +37,7 @@ export default function HeroSection({ setRoute, books = [] }) {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#009866] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#009866]"></span>
               </span>
-              <span>Batch 5 Curated Reading Platform</span>
+              <span>Reading Platform</span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight uppercase leading-[1.08] mb-4">

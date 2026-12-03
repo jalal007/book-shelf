@@ -6,10 +6,9 @@ export default function Footer() {
           <span className="font-display text-white text-sm uppercase">
             BOOKSHELF
           </span>
-          <span>— Batch 5 Assignment 4 Template</span>
         </div>
         <div>
-          <span>Built by Learn with Sumit</span>
+          <span>Copyright ©2026 • All rights reserved.</span>
         </div>
       </div>
     </footer>

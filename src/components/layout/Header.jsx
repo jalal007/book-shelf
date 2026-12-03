@@ -31,9 +31,6 @@ export default function Header({ setRoute, search, setSearch }) {
               <span className="font-display text-xl sm:text-2xl tracking-tight text-white block uppercase">
                 BOOK<span className="text-[#0077BC]">SHELF</span>
               </span>
-              <span className="font-mono-code text-[9px] sm:text-[10px] tracking-widest text-[#009866] uppercase font-bold block -mt-1">
-                EXP-EDITION B5
-              </span>
             </div>
           </a>
 
